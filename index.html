@@ -744,9 +744,7 @@ header{
     <div class="wrap page-pad">
       <div class="eyebrow" data-en="UPDATES" data-bn="আপডেট">UPDATES</div>
       <h2 class="page-title" data-en="News" data-bn="সংবাদ">News</h2>
-      <div class="card" id="newsContainer">
-        <p style="margin:0;color:var(--muted)" data-en="No news updates right now. Official announcements and tournament bulletins will appear here soon." data-bn="এই মুহূর্তে কোনো নতুন সংবাদ নেই। অফিসিয়াল ঘোষণা ও টুর্নামেন্টের আপডেট শিগগিরই এখানে প্রকাশিত হবে।">No news updates right now. Official announcements and tournament bulletins will appear here soon.</p>
-      </div>
+      <div id="newsContainer"></div>
     </div>
   </section>
 
@@ -790,8 +788,6 @@ header{
 </main>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxga1GsR5689bz8PJhTp-VOXRhhS3LlQnXQs2myGCNncj0WI0MORQxqbqolSQV0bWk/exec";
-
 const I18N = {
   en: {
     searchPlaceholder: "Search player by name...",
@@ -808,6 +804,7 @@ const I18N = {
     noPlayersTeam: "No players listed under this team yet.",
     noPlayerMatch: "No matching player found.",
     noTeamHistory: "No team history recorded yet.",
+    noNews: "No news updates right now. Official announcements and tournament bulletins will appear here soon.",
     season1: "Season 1",
     season2: "Season 2",
     gallerySuffix: "Gallery",
@@ -832,6 +829,7 @@ const I18N = {
     noPlayersTeam: "এই দলে এখনো কোনো খেলোয়াড় যুক্ত করা হয়নি।",
     noPlayerMatch: "কোনো খেলোয়াড় খুঁজে পাওয়া যায়নি।",
     noTeamHistory: "এখনো কোনো দলের ইতিহাস যুক্ত করা হয়নি।",
+    noNews: "এই মুহূর্তে কোনো নতুন সংবাদ নেই। অফিসিয়াল ঘোষণা ও টুর্নামেন্টের আপডেট শিগগিরই এখানে প্রকাশিত হবে।",
     season1: "সিজন ১",
     season2: "সিজন ২",
     gallerySuffix: "গ্যালারি",
@@ -850,13 +848,14 @@ let selectedPlayerId = null;
 let openedSeasonKey = null;
 let openedMomentsSeason = null;
 
+/* সব তথ্য নিচের এই state অংশ থেকেই সরাসরি এডিট করবে */
 const state = {
   seasons: {
     S1: {
       headingEn: "SPL T10 2024-2025 Season 1",
       headingBn: "SPL T10 ২০২৪-২০২৫ সিজন ১",
       champion: { name: "SANI SIXERS", logo: "file_00000000fe9c8211929ea53983ec81d4.png", details: "Official champion record and match summary will be updated here." },
-      runnerUp: { name: "SMASH RIDERS", logo: "jpg1765800711567~2.jpg", details: "Official runners-up record and summary will be updated here." },
+      runnerUp: { name: "SMASH RIDERS", logo: "1765800711567~2.jpg", details: "Official runners-up record and summary will be updated here." },
       pot: { name: "SHIHAB UDDIN", photo: "", details: "Season 01 standout performer record will be updated here." }
     },
     S2: {
@@ -883,7 +882,7 @@ const state = {
       logo: "1765962932378~2.jpg",
       details: "Competitive squad participating in SPL T10 seasons.",
       cups: 1
-    }, 
+    },
     {
       id: "T3",
       name: "Taltola Red-Green Force",
@@ -891,7 +890,7 @@ const state = {
       logo: "IMG-20251217-WA0007.jpg",
       details: "Official franchise representing Shadhubari Premier League in Sherpur, Bogura.",
       cups: 0
-    }, 
+    },
     {
       id: "T4",
       name: "Pakarmatha Vipers",
@@ -934,6 +933,10 @@ const state = {
       { type: "image", url: "", caption: "Season 02 Final Awards" }
     ]
   },
+  news: [
+    // নতুন খবর যোগ করতে নিচের মতো অবজেক্ট বসাবে:
+    // { title: "SPL T10 Season 03 Announcement", date: "2026", description: "Details here..." }
+  ],
   directors: [
     { name: "Director Name 01", role: "Founder / Director", photo: "" },
     { name: "Director Name 02", role: "Director", photo: "" },
@@ -1006,6 +1009,7 @@ function setLanguage(lang) {
     openPlayerProfile(selectedPlayerId, previousViewBeforePlayer);
   }
   renderMomentsCards();
+  renderNews();
   if (openedMomentsSeason) {
     const label = openedMomentsSeason === 'S1' ? t().season1 : t().season2;
     openMomentsGallery(openedMomentsSeason, label);
@@ -1062,13 +1066,13 @@ function closeSeasonDetail() {
 
 /* 3. The Competitors */
 function renderTeamsList() {
-  document.getElementById('teamsListContainer').innerHTML = state.teams.map(t => `
-    <div class="list-row" onclick="openTeamProfile('${esc(t.id)}')">
+  document.getElementById('teamsListContainer').innerHTML = state.teams.map(tm => `
+    <div class="list-row" onclick="openTeamProfile('${esc(tm.id)}')">
       <div class="list-left">
-        ${t.logo ? `<img class="mini-logo" src="${esc(t.logo)}" alt="${esc(t.name)}">` : `<div class="mini-logo">${esc(t.code || 'SPL')}</div>`}
+        ${tm.logo ? `<img class="mini-logo" src="${esc(tm.logo)}" alt="${esc(tm.name)}">` : `<div class="mini-logo">${esc(tm.code || 'SPL')}</div>`}
         <div>
-          <strong style="font-size:16px;display:block">${esc(t.name)}</strong>
-          <small style="color:var(--muted)">${esc(t.code || '')}</small>
+          <strong style="font-size:16px;display:block">${esc(tm.name)}</strong>
+          <small style="color:var(--muted)">${esc(tm.code || '')}</small>
         </div>
       </div>
       <span style="color:var(--gold2);font-weight:800">→</span>
@@ -1078,7 +1082,7 @@ function renderTeamsList() {
 
 function openTeamProfile(teamId) {
   selectedTeamId = teamId;
-  const team = state.teams.find(t => t.id === teamId);
+  const team = state.teams.find(tm => tm.id === teamId);
   if (!team) return;
 
   document.getElementById('teamsListScreen').style.display = 'none';
@@ -1262,6 +1266,20 @@ function closeMomentsGallery() {
   document.getElementById('momentsSeasonList').style.display = 'block';
 }
 
+/* 6. News */
+function renderNews() {
+  const list = state.news || [];
+  document.getElementById('newsContainer').innerHTML = list.length
+    ? `<div class="stack">` + list.map(n => `
+        <article class="card">
+          ${n.date ? `<div class="eyebrow" style="margin-bottom:6px">${esc(n.date)}</div>` : ''}
+          <strong style="font-size:18px;color:var(--gold2);display:block;margin-bottom:6px">${esc(n.title || '')}</strong>
+          <p style="margin:0;color:var(--text);font-size:14px">${esc(n.description || '')}</p>
+        </article>
+      `).join('') + `</div>`
+    : `<div class="card"><p style="margin:0;color:var(--muted)">${esc(t().noNews)}</p></div>`;
+}
+
 /* 8. About */
 function renderDirectors() {
   document.getElementById('directorPanelGrid').innerHTML = state.directors.map(d => `
@@ -1275,79 +1293,12 @@ function renderDirectors() {
   `).join('');
 }
 
-/* Sync with Google Sheets API if records exist */
-async function syncWithSheet() {
-  try {
-    const res = await fetch(API_URL, { cache: 'no-store' });
-    const json = await res.json();
-    if (!json.ok || !json.data) return;
-    const d = json.data;
-
-    if (Array.isArray(d.Seasons) && d.Seasons.length) {
-      d.Seasons.forEach(row => {
-        const key = String(row.SeasonID || '').toUpperCase();
-        if (state.seasons[key]) {
-          if (row.Champion) state.seasons[key].champion.name = row.Champion;
-          if (row.RunnerUp) state.seasons[key].runnerUp.name = row.RunnerUp;
-          if (row.PlayerOfTournament) state.seasons[key].pot.name = row.PlayerOfTournament;
-          if (row.Summary) state.seasons[key].champion.details = row.Summary;
-        }
-      });
-    }
-
-    if (Array.isArray(d.Teams) && d.Teams.length) {
-      state.teams = d.Teams.map((t, i) => ({
-        id: t.TeamID || 'T' + (i + 1),
-        name: t.TeamName || 'Team',
-        code: t.ShortCode || 'SPL',
-        logo: t.LogoURL || '',
-        details: t.Overview || 'Official SPL T10 franchise.',
-        cups: Number(t.Cups || 0)
-      }));
-    }
-
-    if (Array.isArray(d.Players) && d.Players.length) {
-      state.players = d.Players.map((p, i) => ({
-        id: p.PlayerID || 'P' + (i + 1),
-        name: p.PlayerName || 'Player',
-        photo: p.PhotoURL || '',
-        battingHand: p.BattingStyle || '-',
-        bowlingHand: p.BowlingStyle || '-',
-        from: p.From || 'Sherpur, Bogura',
-        teamHistory: p.TeamName ? [{ teamId: p.TeamID || '', teamName: p.TeamName, seasons: p.SeasonID || 'Season 01' }] : []
-      }));
-    }
-
-    if (Array.isArray(d.Gallery) && d.Gallery.length) {
-      const s1 = d.Gallery.filter(g => String(g.SeasonID).toUpperCase() === 'S1');
-      const s2 = d.Gallery.filter(g => String(g.SeasonID).toUpperCase() === 'S2');
-      if (s1.length) state.moments.S1 = s1.map(g => ({ type: g.Type || 'image', url: g.ImageURL || '', caption: g.Caption || '' }));
-      if (s2.length) state.moments.S2 = s2.map(g => ({ type: g.Type || 'image', url: g.ImageURL || '', caption: g.Caption || '' }));
-    }
-
-    if (Array.isArray(d.News) && d.News.length) {
-      document.getElementById('newsContainer').innerHTML = d.News.map(n => `
-        <div style="padding:10px 0;border-bottom:1px solid var(--line)">
-          <strong style="color:var(--gold2)">${esc(n.Title || '')}</strong>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px">${esc(n.Description || '')}</p>
-        </div>
-      `).join('');
-    }
-
-    renderTeamsList();
-    renderLegendPlayers();
-    renderMomentsCards();
-  } catch (err) {
-    console.warn('Using local defaults:', err);
-  }
-}
-
 // Initial Render
 renderTeamsList();
 renderLegendPlayers();
 renderMomentsCards();
+renderNews();
 renderDirectors();
-syncWithSheet();
 </script>
 </body>
   </html>
