@@ -1,0 +1,15 @@
+{
+  "name": "SPL T10 - Shadhubari Premier League",
+  "short_name": "SPL T10",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "file_00000000abe082119c5d1f87a63f3ca8.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
