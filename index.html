@@ -1567,32 +1567,10 @@ renderDirectors();
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     padding-bottom: 12px;
     border-bottom: 2.5px solid #1e3a8a;
     margin-bottom: 14px;
-  }
-  .rc-spl-logo-wrap {
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    border: 2px solid #b45309;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #fff;
-  }
-  .rc-spl-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-  .rc-spl-logo-text { font-weight: 900; font-size: 18px; color: #b45309; text-align: center; line-height: 1.1; }
-  .rc-title-block { text-align: center; }
-  .rc-main-title {
-    margin: 0;
-    font-size: 36px;
-    font-weight: 900;
-    color: #1e3a8a;
-    letter-spacing: 0.5px;
   }
   .rc-sub-title {
     margin: 4px 0 0;
@@ -1743,7 +1721,8 @@ renderDirectors();
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcV6jlW8Q40udI8rUxdgG0eUZHxToOYL3OnQrOFNoINMjjYY-GyhaS28rLi9ah4wYv/exec";
-  const SPL_LOGO_URL = ""; // <-- SPL লোগো লিংক থাকলে এখানে বসাও
+  const SPL_LOGO_URL = "https://splt10.github.io/file_00000000abe082119c5d1f87a63f3ca8.png";
+  const SPL_TITLE_URL = "https://splt10.github.io/file_00000000d02c9211b86eb16bee206953.png";
 
   let splCurrentLang = "en";
 
@@ -1916,10 +1895,6 @@ renderDirectors();
       });
     } catch (err) {}
 
-    const splLogoHTML = SPL_LOGO_URL
-      ? `<img src="${SPL_LOGO_URL}" alt="SPL Logo" crossorigin="anonymous">`
-      : `<div class="rc-spl-logo-text">SPL<br><span style="font-size:11px;font-weight:700;">LOGO</span></div>`;
-
     const teamLogoHTML = teamLogo ? `<img src="${teamLogo}" alt="Team Logo">` : "";
 
     let playersRowsHTML = "";
@@ -1939,10 +1914,10 @@ renderDirectors();
 
     document.getElementById("splA4Receipt").innerHTML = `
       <div class="rc-top-header">
-        <div class="rc-spl-logo-wrap">${splLogoHTML}</div>
-        <div class="rc-title-block">
-          <h1 class="rc-main-title">SPL T10 Season 3</h1>
-          <div class="rc-sub-title">Team Sign Receipt</div>
+        <img src="${SPL_LOGO_URL}" alt="SPL Logo" crossorigin="anonymous" style="height: 92px; width: auto; object-fit: contain;">
+        <div style="text-align: center;">
+          <img src="${SPL_TITLE_URL}" alt="SPL T10 Season 3" crossorigin="anonymous" style="height: 78px; width: auto; object-fit: contain; display: block; margin: 0 auto;">
+          <div class="rc-sub-title" style="margin-top: 2px;">Team Sign Receipt</div>
         </div>
       </div>
 
