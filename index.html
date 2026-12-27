@@ -1543,9 +1543,14 @@ renderDirectors();
   .spl-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
   #splFormMsg { margin-top: 10px; font-size: 13px; text-align: center; font-weight: 600; }
 
-  /* Receipt Preview Container */
+  /* Receipt Preview Container (Fixed for Mobile Full View) */
   #splReceiptSection { display: none; text-align: center; }
-  .spl-receipt-scroll { overflow-x: auto; padding: 10px 0; }
+  .spl-receipt-scroll {
+    overflow: hidden;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+  }
 
   /* =========================================================
      WHITE A4 PRINT-READY RECEIPT (794px x 1123px)
@@ -1562,6 +1567,10 @@ renderDirectors();
     margin: 0 auto;
     position: relative;
     border: 2px solid #222;
+    zoom: 0.42; /* মোবাইলে পুরো রিসিট এক নজরে দেখানোর জন্য */
+  }
+  @media (min-width: 600px) {
+    #splA4Receipt { zoom: 0.65; }
   }
   .rc-top-header {
     display: flex;
@@ -1986,7 +1995,11 @@ renderDirectors();
     dlBtn.innerText = t.dlWait;
     dlBtn.disabled = true;
 
+    const oldZoom = receiptEl.style.zoom;
+    receiptEl.style.zoom = "1";
+
     html2canvas(receiptEl, { scale: 2, backgroundColor: "#ffffff", useCORS: true }).then(canvas => {
+      receiptEl.style.zoom = oldZoom;
       const link = document.createElement("a");
       link.download = `SPL-T10-Receipt-${window._splCurrentRegId || "Team"}.png`;
       link.href = canvas.toDataURL("image/png");
