@@ -1436,7 +1436,7 @@ renderDirectors();
 
     function closeBox() {
       box.classList.remove('active');
-      imgEl.src = '';
+      iহsolidmgEl.src = '';
     }
 
     closeBtn.addEventListener('click', closeBox);
@@ -1453,23 +1453,142 @@ renderDirectors();
 
 <style>
   /* Home Banner (Dark-Gold Website Theme) */
+    /* ===== হাই-গ্লো রেজিস্ট্রেশন ব্যানার (ক্রিকেট সিম্বলসহ) ===== */
   .spl-entry-banner {
-    background: linear-gradient(135deg, #1a1500 0%, #2d2200 50%, #111 100%);
-    border: 1.5px solid #d4af37;
-    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2b1f00 0%, #4d3600 50%, #1a1200 100%);
+    border: 2px solid #ffd700;
+    border-radius: 16px;
     padding: 20px 18px;
-    margin: 16px auto;
+    margin: 12px auto 16px;
     max-width: 600px;
     text-align: center;
     cursor: pointer;
-    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.2);
-    transition: 0.2s;
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.55), 0 0 45px rgba(212, 175, 55, 0.35), inset 0 0 18px rgba(255, 215, 0, 0.18);
+    animation: splBannerPulse 2.2s infinite alternate ease-in-out;
+    transition: transform 0.2s;
   }
-  .spl-entry-banner:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35); }
-  .spl-entry-badge { display: inline-block; background: #d4af37; color: #000; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; text-transform: uppercase; }
-  .spl-entry-title { color: #fff; font-size: 19px; font-weight: 800; margin: 0 0 6px; }
-  .spl-entry-sub { color: #d4af37; font-size: 13px; margin: 0; }
+  .spl-entry-banner:hover { transform: scale(1.02); }
+  @keyframes splBannerPulse {
+    0% { box-shadow: 0 0 16px rgba(255, 215, 0, 0.45), 0 0 32px rgba(212, 175, 55, 0.25); border-color: #d4af37; }
+    100% { box-shadow: 0 0 32px rgba(255, 215, 0, 0.9), 0 0 65px rgba(255, 196, 0, 0.55); border-color: #fff2a6; }
+  }
+  .spl-deco {
+    position: absolute;
+    font-size: 26px;
+    opacity: 0.28;
+    pointer-events: none;
+    user-select: none;
+  }
+  .spl-deco-tl { top: 8px; left: 10px; transform: rotate(-20deg); }
+  .spl-deco-tr { top: 8px; right: 10px; transform: rotate(25deg); }
+  .spl-deco-bl { bottom: 6px; left: 12px; font-size: 22px; }
+  .spl-deco-br { bottom: 6px; right: 12px; font-size: 22px; transform: rotate(-15deg); }
 
+  .spl-entry-badge {
+    display: inline-block; background: linear-gradient(90deg, #ffae00, #ffe066);
+    color: #000; font-size: 11px; font-weight: 900; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 8px; text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  }
+  .spl-entry-title { color: #fff; font-size: 20px; font-weight: 900; margin: 0 0 5px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+  .spl-entry-sub { color: #ffe066; font-size: 13px; margin: 0; font-weight: 700; }
+
+  /* ===== ছোট (Compact) অ্যাপ ডাউনলোড বক্স ===== */
+  .spl-app-compact {
+    max-width: 600px;
+    margin: 0 auto 18px;
+    padding: 12px 16px;
+    background: #141923;
+    border: 1px solid #2b3548;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .spl-app-compact-text { text-align: left; }
+  .spl-app-compact-text h4 { color: #e2e8f0; font-size: 14px; margin: 0 0 2px; }
+  .spl-app-compact-text p { color: #94a3b8; font-size: 11px; margin: 0; }
+  .spl-app-compact-btn {
+    background: #d4af37; color: #000; font-size: 12px; font-weight: 800;
+    padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap;
+  }
+
+  /* ===== ফুলস্ক্রিন ইন্ট্রো অ্যানিমেশন ===== */
+  #splIntroOverlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: radial-gradient(circle at center, #111827 0%, #000000 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; transition: opacity 0.5s ease;
+  }
+  #splIntroOverlay.hide { opacity: 0; pointer-events: none; }
+
+  .spl-pitch-stage {
+    position: relative; width: 100%; max-width: 500px; height: 320px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .spl-anim-ball {
+    position: absolute; left: -60px; top: 52%;
+    font-size: 38px;
+    animation: splBallSequence 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 5;
+  }
+  @keyframes splBallSequence {
+    0%   { left: -60px; top: 45%; transform: scale(0.7) rotate(0deg); }
+    40%  { left: 66%; top: 54%; transform: scale(0.85) rotate(360deg); }
+    62%  { left: 45%; top: 44%; transform: scale(1.6) rotate(540deg); }
+    80%  { left: 44%; top: 42%; transform: scale(7.5) rotate(720deg); opacity: 1; }
+    100% { left: 44%; top: 42%; transform: scale(9.5); opacity: 0; }
+  }
+  .spl-anim-batsman {
+    position: absolute; right: 14%; top: 34%;
+    font-size: 86px;
+    transform-origin: bottom center;
+    animation: splBatSwing 2.1s ease-in-out forwards;
+  }
+  @keyframes splBatSwing {
+    0%, 30% { transform: rotate(15deg) scale(1); }
+    42%     { transform: rotate(-28deg) scale(1.08); }
+    65%, 100% { transform: rotate(0deg) scale(1); opacity: 0.25; }
+  }
+  .spl-impact-flash {
+    position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+    animation: splFlash 2.1s forwards; z-index: 10;
+  }
+  @keyframes splFlash {
+    0%, 76% { opacity: 0; }
+    80% { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+  .spl-intro-text-box {
+    position: absolute; text-align: center; opacity: 0; z-index: 20;
+    animation: splTextPop 0.7s 1.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    padding: 0 20px;
+  }
+  @keyframes splTextPop {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .spl-intro-text-box h1 {
+    font-size: 30px; font-weight: 900; margin: 0 0 8px;
+    color: #ffd700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.85);
+  }
+  .spl-intro-text-box p {
+    font-size: 17px; color: #fff; font-weight: 700; margin: 0 0 18px;
+  }
+  .spl-intro-cta {
+    background: linear-gradient(90deg, #ffae00, #ffd700);
+    color: #000; border: none; padding: 12px 26px; border-radius: 30px;
+    font-size: 15px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+  }
+  .spl-intro-skip {
+    position: fixed; top: 18px; right: 18px; background: rgba(255,255,255,0.12);
+    color: #ccc; border: 1px solid #555; border-radius: 20px;
+    padding: 5px 14px; font-size: 12px; cursor: pointer; z-index: 30;
+  }
   /* Modal Overlay */
   .spl-modal-overlay {
     display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
