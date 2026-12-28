@@ -2267,6 +2267,12 @@ renderDirectors();
       dlBtn.disabled = false;
     });
   }
+    function closeSplIntro() {
+    const intro = document.getElementById("splIntroOverlay");
+    if (intro) intro.classList.add("hide");
+  }
+  setTimeout(closeSplIntro, 4500);
+
 </script>
 </body>
   </html>
