@@ -1528,6 +1528,25 @@ renderDirectors();
   .spl-player-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 420px) { .spl-player-row { grid-template-columns: 1fr; } }
 
+  /* Digital Signature Pad */
+  .spl-sig-wrap {
+    background: #1c1c1c; border: 1px solid #444; border-radius: 10px;
+    padding: 10px; margin: 14px 0; text-align: left;
+  }
+  .spl-sig-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  }
+  .spl-sig-header label { color: #f3d06b; font-size: 13px; font-weight: 700; margin: 0; }
+  .spl-sig-clear {
+    background: #333; color: #f87171; border: 1px solid #f87171; border-radius: 6px;
+    padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  #splSigCanvas {
+    width: 100%; height: 140px; background: #ffffff; border: 2px dashed #d4af37;
+    border-radius: 8px; cursor: crosshair; touch-action: none; display: block;
+  }
+  .spl-sig-hint { font-size: 11px; color: #aaa; margin-top: 5px; display: block; }
+
   /* Pledge / Oath Box in Form */
   .spl-pledge-box {
     background: #1f1a0a; border: 1px dashed #d4af37; border-radius: 8px;
@@ -1543,7 +1562,7 @@ renderDirectors();
   .spl-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
   #splFormMsg { margin-top: 10px; font-size: 13px; text-align: center; font-weight: 600; }
 
-  /* Receipt Preview Container (Fixed for Mobile Full View) */
+  /* Receipt Preview Container */
   #splReceiptSection { display: none; text-align: center; }
   .spl-receipt-scroll {
     overflow: hidden;
@@ -1567,7 +1586,7 @@ renderDirectors();
     margin: 0 auto;
     position: relative;
     border: 2px solid #222;
-    zoom: 0.42; /* মোবাইলে পুরো রিসিট এক নজরে দেখানোর জন্য */
+    zoom: 0.42;
   }
   @media (min-width: 600px) {
     #splA4Receipt { zoom: 0.65; }
@@ -1642,10 +1661,13 @@ renderDirectors();
     border-radius: 6px; font-size: 13.5px; line-height: 1.6; color: #111;
   }
   .rc-pledge-section strong { font-size: 15px; display: block; margin-bottom: 4px; color: #000; }
-  .rc-sign-heading { font-size: 16px; font-weight: 800; text-decoration: underline; margin: 22px 0 42px; color: #000; }
-  .rc-sign-row { display: flex; justify-content: space-between; padding: 0 24px; margin-bottom: 26px; }
+  .rc-sign-heading { font-size: 16px; font-weight: 800; text-decoration: underline; margin: 20px 0 8px; color: #000; }
+  .rc-sign-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 24px; margin-bottom: 26px; }
+  .rc-sign-col { width: 240px; text-align: center; }
+  .rc-sign-img-wrap { height: 64px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px; }
+  .rc-sign-img-wrap img { max-height: 62px; max-width: 210px; object-fit: contain; }
   .rc-sign-box {
-    width: 240px; text-align: center; border-top: 1.8px solid #000;
+    border-top: 1.8px solid #000;
     padding-top: 6px; font-size: 15px; font-weight: 700; color: #000;
   }
   .rc-bottom-footer {
@@ -1696,6 +1718,16 @@ renderDirectors();
         <hr style="border:0;border-top:1px solid #333;margin:16px 0;">
         <div id="splLblPlayersHead" style="color:#f3d06b;font-size:13px;font-weight:700;margin-bottom:8px;">4. Legend Players (Min 5, Max 7):</div>
         <div id="splPlayersContainer"></div>
+
+        <!-- Digital Signature Pad -->
+        <div class="spl-sig-wrap">
+          <div class="spl-sig-header">
+            <label id="splLblSig">5. Captain's Digital Signature *</label>
+            <button type="button" class="spl-sig-clear" id="splSigClearBtn" onclick="clearSplSig()">Clear</button>
+          </div>
+          <canvas id="splSigCanvas" width="480" height="140"></canvas>
+          <span class="spl-sig-hint" id="splSigHint">Sign inside the white box using your finger or mouse.</span>
+        </div>
 
         <!-- অঙ্গীকারনামা / Pledge -->
         <div class="spl-pledge-box">
@@ -1749,6 +1781,10 @@ renderDirectors();
       reqTag: "* Required",
       optTag: "Optional",
       phPlayer: "Name",
+      lblSig: "5. Captain's Digital Signature *",
+      sigClear: "Clear",
+      sigHint: "Sign inside the white box using your finger or mouse.",
+      errSig: "❌ Please provide the Captain's signature in the white box!",
       pledge: `<strong>Pledge:</strong><br>
         1. We will unconditionally obey all rules of SPL T10 and the umpire's decision.<br>
         2. We will maintain full discipline and sportsmanship on and off the field.<br>
@@ -1775,6 +1811,10 @@ renderDirectors();
       reqTag: "* বাধ্যতামূলক",
       optTag: "ঐচ্ছিক",
       phPlayer: "এর নাম",
+      lblSig: "৫. ক্যাপ্টেনের ডিজিটাল স্বাক্ষর *",
+      sigClear: "মুছে ফেলো",
+      sigHint: "সাদা বক্সের ভেতরে আঙুল বা মাউস দিয়ে সাইন করো।",
+      errSig: "❌ অনুগ্রহ করে সাদা বক্সে ক্যাপ্টেনের সিগনেচার দাও!",
       pledge: `<strong>অঙ্গীকারনামা:</strong><br>
         ১. আমরা SPL T10-এর সকল নিয়ম-কানুন ও আম্পায়ারের সিদ্ধান্ত নিঃশর্তভাবে মেনে চলব।<br>
         ২. মাঠে ও মাঠের বাইরে সম্পূর্ণ শৃঙ্খলা ও খেলোয়াড়সুলভ আচরণ বজায় রাখব।<br>
@@ -1812,6 +1852,60 @@ renderDirectors();
     `;
   }
 
+  // =========================================================
+  // DIGITAL SIGNATURE PAD LOGIC
+  // =========================================================
+  const sigCanvas = document.getElementById("splSigCanvas");
+  const sigCtx = sigCanvas.getContext("2d");
+  let isDrawing = false;
+  let hasSignature = false;
+
+  sigCtx.lineWidth = 2.8;
+  sigCtx.lineCap = "round";
+  sigCtx.lineJoin = "round";
+  sigCtx.strokeStyle = "#0a1f6e"; // প্রফেশনাল ডার্ক ব্লু কলমের কালি
+
+  function getSigPos(e) {
+    const rect = sigCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+      y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+    };
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    isDrawing = true;
+    hasSignature = true;
+    const pos = getSigPos(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(pos.x, pos.y);
+  }
+  function draw(e) {
+    if (!isDrawing) return;
+    e.preventDefault();
+    const pos = getSigPos(e);
+    sigCtx.lineTo(pos.x, pos.y);
+    sigCtx.stroke();
+  }
+  function endDraw() {
+    isDrawing = false;
+  }
+
+  sigCanvas.addEventListener("mousedown", startDraw);
+  sigCanvas.addEventListener("mousemove", draw);
+  window.addEventListener("mouseup", endDraw);
+  sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
+  sigCanvas.addEventListener("touchmove", draw, { passive: false });
+  window.addEventListener("touchend", endDraw);
+
+  function clearSplSig() {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    hasSignature = false;
+  }
+
   function setSplLang(lang) {
     splCurrentLang = lang;
     const t = splDict[lang];
@@ -1826,6 +1920,9 @@ renderDirectors();
     document.getElementById("splLblCaptain").innerText = t.lblCaptain;
     document.getElementById("splCaptainName").placeholder = t.phCaptain;
     document.getElementById("splLblPlayersHead").innerText = t.lblPlayersHead;
+    document.getElementById("splLblSig").innerText = t.lblSig;
+    document.getElementById("splSigClearBtn").innerText = t.sigClear;
+    document.getElementById("splSigHint").innerText = t.sigHint;
     document.getElementById("splPledgeContent").innerHTML = t.pledge;
     document.getElementById("splLblAgree").innerText = t.agree;
     document.getElementById("splSubmitBtn").innerText = t.submitBtn;
@@ -1873,6 +1970,11 @@ renderDirectors();
       msg.innerText = t.errMin;
       return;
     }
+    if (!hasSignature) {
+      msg.style.color = "#f87171";
+      msg.innerText = t.errSig;
+      return;
+    }
 
     btn.disabled = true;
     btn.innerText = t.submittingBtn;
@@ -1882,6 +1984,7 @@ renderDirectors();
     const teamName = document.getElementById("splTeamName").value.trim();
     const captainName = document.getElementById("splCaptainName").value.trim();
     const teamLogo = await readImageFile(document.getElementById("splTeamLogo"));
+    const captainSigData = sigCanvas.toDataURL("image/png");
 
     const now = new Date();
     const dateStr = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
@@ -1970,8 +2073,16 @@ renderDirectors();
 
       <div class="rc-sign-heading">Signatures:</div>
       <div class="rc-sign-row">
-        <div class="rc-sign-box">SPL Authority</div>
-        <div class="rc-sign-box">Team Captain</div>
+        <div class="rc-sign-col">
+          <div class="rc-sign-img-wrap"></div>
+          <div class="rc-sign-box">SPL Authority</div>
+        </div>
+        <div class="rc-sign-col">
+          <div class="rc-sign-img-wrap">
+            <img src="${captainSigData}" alt="Captain Signature">
+          </div>
+          <div class="rc-sign-box">Team Captain</div>
+        </div>
       </div>
 
       <div class="rc-bottom-footer">
