@@ -573,6 +573,21 @@ header{
 </style>
 </head>
 <body>
+  <!-- Intro Animation Overlay -->
+<div id="splIntroOverlay">
+  <button class="spl-intro-skip" onclick="closeSplIntro()">Skip ✕</button>
+  <div class="spl-impact-flash"></div>
+  <div class="spl-pitch-stage">
+    <div class="spl-anim-ball">🔴</div>
+    <div class="spl-anim-batsman">🏏</div>
+    <div class="spl-intro-text-box">
+      <h1>SPL Season 3</h1>
+      <p>Sign your Team, Now!</p>
+      <button class="spl-intro-cta" onclick="closeSplIntro(); openSplForm();">🔥 Sign Team Now</button>
+    </div>
+  </div>
+</div>
+
 
 <header>
   <div class="wrap nav">
@@ -632,15 +647,27 @@ header{
       </div>
     </div>
     <div class="wrap home-blank-zone" id="homeFutureZone">
-      <div class="card" style="text-align:center;max-width:420px;margin:0 auto;">
-        <div class="eyebrow" data-en="ANDROID APP" data-bn="অ্যান্ড্রয়েড অ্যাপ">ANDROID APP</div>
-        <h3 style="margin:8px 0 6px;font-size:22px;color:var(--gold2);" data-en="Download SPL T10 App" data-bn="SPL T10 অ্যাপ ডাউনলোড করুন">Download SPL T10 App</h3>
-        <p style="margin:0 0 18px;color:var(--muted);font-size:13px;" data-en="Get live updates directly on your phone." data-bn="সরাসরি আপনার ফোনেই লাইভ আপডেট পান।">Get live updates directly on your phone.</p>
-        <a href="https://github.com/SPLT10/splt10.github.io/releases/download/v1.0/SPL.T10.apk" download style="display:inline-block;padding:13px 24px;border-radius:12px;background:var(--gold);color:#151108;font-weight:850;font-size:14px;">
-          Download APK
-        </a>
-      </div>
-    </div>
+    <!-- 1. হাই-গ্লো রেজিস্ট্রেশন ব্যানার (সবার ওপরে) -->
+<div class="spl-entry-banner" onclick="openSplForm()">
+  <span class="spl-deco spl-deco-tl">🏏</span>
+  <span class="spl-deco spl-deco-tr">🎯</span>
+  <span class="spl-deco spl-deco-bl">🏆</span>
+  <span class="spl-deco spl-deco-br">⚡</span>
+  <span class="spl-entry-badge">🔥 Registration Open</span>
+  <h3 class="spl-entry-title">Welcome to the SPL, Legends!</h3>
+  <p class="spl-entry-sub">Sign your Team for the next Champion →</p>
+</div>
+
+<!-- 2. ছোট (Compact) অ্যাপ ডাউনলোড বক্স (এর নিচে) -->
+<div class="spl-app-compact">
+  <div class="spl-app-compact-text">
+    <h4>📱 SPL T10 Android App</h4>
+    <p>Get live updates on your phone</p>
+  </div>
+  <!-- নিচের # এর জায়গায় তোমার কপি করা আসল APK ডাউনলোড লিংকটা বসিয়ে দাও -->
+  <a href="https://github.com/SPLT10/splt10.github.io/releases/download/v1.0/SPL.T10.apk" class="spl-app-compact-btn">Download APK</a>
+</div>
+
   </section>
 
   <!-- 2. TOURNAMENT HISTORY -->
